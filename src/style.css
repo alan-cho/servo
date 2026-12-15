@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  --fg: #cfe3ef;
+  --dim: #6f8797;
+  --accent: #5ef2ff;
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; color: var(--fg); }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#panel { position: fixed; top: 10px; right: 10px; width: 290px; max-height: calc(100% - 80px); overflow-y: auto; }
+
+#hud {
+  position: fixed; top: 10px; left: 10px; width: 300px; padding: 10px 12px;
+  background: rgba(10, 16, 22, 0.82); border: 1px solid #1c2733; border-radius: 6px;
+  pointer-events: none;
+}
+#hud table { border-collapse: collapse; width: 100%; }
+#hud td { padding: 1px 0; vertical-align: top; }
+#hud td:first-child { color: var(--dim); padding-right: 8px; white-space: nowrap; }
+#hud td:last-child { text-align: right; width: 48px; }
+#hud .delta { color: #ff9cc8; }
+#hud .dim { color: var(--dim); }
+#hud .verdict { font-size: 22px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 6px; }
+#hud .v-in { color: #7dff9b; }
+#hud .v-net, #hud .v-long, #hud .v-wide, #hud .v-longwide, #hud .v-short { color: #ff6b6b; }
+#hud .ghost-verdict { font-size: 11px; font-weight: 400; color: #ff9cc8; letter-spacing: 0; }
+#hud .strain { margin-top: 8px; color: #ffc857; }
+#hud .strain ul { margin: 4px 0 0; padding-left: 16px; }
+#hud .perf { margin-top: 8px; color: var(--dim); font-size: 11px; }
+
+#transport {
+  position: fixed; left: calc(50% + 60px); bottom: 14px; transform: translateX(-50%);
+  width: min(700px, calc(100% - 520px)); display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; background: rgba(10, 16, 22, 0.85); border: 1px solid #1c2733; border-radius: 6px;
+}
+#transport .scrub { flex: 1; accent-color: var(--accent); }
+#transport .time { width: 52px; text-align: right; }
+#transport .phase { width: 110px; color: var(--accent); }
+#transport button, #transport select {
+  background: #121a22; color: var(--fg); border: 1px solid #2a3a48; border-radius: 4px; padding: 3px 8px; font: inherit; cursor: pointer;
+}
+#transport .play { width: 34px; }
+
+#contact {
+  position: fixed; left: 10px; bottom: 14px; width: 220px; padding: 10px 12px;
+  background: rgba(10, 16, 22, 0.85); border: 1px solid #1c2733; border-radius: 6px;
+}
+#contact canvas { display: block; margin: 4px auto; cursor: crosshair; touch-action: none; }
+#contact .cb-title { font-weight: 700; }
+#contact .cb-hint, #contact .dim, #contact .cb-help { color: var(--dim); font-weight: 400; }
+#contact .cb-help { font-size: 11px; margin-top: 6px; }
+#contact .cb-text div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#contact .tag { color: #ffb066; }
